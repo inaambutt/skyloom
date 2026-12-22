@@ -1,0 +1,137 @@
+import { CloakDefinition, CloakId, SkyBiome } from './types';
+
+export const WORLD_WIDTH = 390;
+export const WORLD_HEIGHT = 760;
+
+export const PHYSICS = {
+  gravity: 860,
+  maxDragDistance: 135,
+  minDragDistance: 16,
+  maxLaunchSpeed: 760,
+  minLaunchSpeed: 240,
+  airDrag: 0.996,
+  maxFallSpeed: 640,
+  cloudBounceSpeed: 780,
+  gateBoostSpeed: 940,
+  wallBounceDamping: 0.72,
+  pixelsPerMeter: 24,
+  baseSlowMoScale: 0.28,
+} as const;
+
+export const CLOAKS: Record<CloakId, CloakDefinition> = {
+  sage: {
+    id: 'sage',
+    name: 'Sage Courier',
+    tagline: 'Woven from meadow moss and parchment thread',
+    perk: 'Balanced glide & crisp control',
+    cost: 0,
+    primaryColor: '#3a6b54',
+    trimColor: '#f5e4be',
+    wingColor: '#fff6de',
+    trailColor: '#ffe08a',
+    magnetBonus: 0,
+    slowMoScale: 0.28,
+    startsWithShield: false,
+    launchPowerMult: 1.0,
+  },
+  amber: {
+    id: 'amber',
+    name: 'Amber Firefly',
+    tagline: 'Stitched with dusk-lantern silk',
+    perk: '+26px Wind-Bell & Starlight magnet reach',
+    cost: 45,
+    primaryColor: '#c96f28',
+    trimColor: '#ffebc2',
+    wingColor: '#ffe7a0',
+    trailColor: '#ffbc5e',
+    magnetBonus: 26,
+    slowMoScale: 0.28,
+    startsWithShield: false,
+    launchPowerMult: 1.02,
+  },
+  tideglass: {
+    id: 'tideglass',
+    name: 'Tideglass Wing',
+    tagline: 'Cool azure linen spun in sea-mist',
+    perk: 'Deeper Sky-Focus slow-motion (0.16×) while aiming',
+    cost: 90,
+    primaryColor: '#2d6d8c',
+    trimColor: '#d7f7ff',
+    wingColor: '#e0fbff',
+    trailColor: '#8ae8ff',
+    magnetBonus: 10,
+    slowMoScale: 0.16,
+    startsWithShield: false,
+    launchPowerMult: 1.04,
+  },
+  starweaver: {
+    id: 'starweaver',
+    name: 'Starweaver',
+    tagline: 'Midnight indigo laced with auroral gold',
+    perk: 'Starts every flight with a Wind-Shield & +7% launch arc',
+    cost: 160,
+    primaryColor: '#2a3566',
+    trimColor: '#ffd978',
+    wingColor: '#f4f0ff',
+    trailColor: '#e2c4ff',
+    magnetBonus: 16,
+    slowMoScale: 0.22,
+    startsWithShield: true,
+    launchPowerMult: 1.07,
+  },
+};
+
+export const CLOAK_ORDER: CloakId[] = ['sage', 'amber', 'tideglass', 'starweaver'];
+
+export const BIOMES: SkyBiome[] = [
+  {
+    name: 'Sunlit Meadow Skies',
+    minAltitude: 0,
+    skyTop: [62, 134, 168],
+    skyBottom: [188, 224, 214],
+    cloudTint: 'rgba(255, 251, 240, 0.85)',
+    starOpacity: 0,
+    auroraOpacity: 0,
+    accentColor: '#f5b84b',
+  },
+  {
+    name: 'Apricot Dusk',
+    minAltitude: 120,
+    skyTop: [72, 66, 114],
+    skyBottom: [232, 148, 110],
+    cloudTint: 'rgba(255, 224, 196, 0.78)',
+    starOpacity: 0.35,
+    auroraOpacity: 0,
+    accentColor: '#ffcb77',
+  },
+  {
+    name: 'Indigo Starfield',
+    minAltitude: 280,
+    skyTop: [19, 28, 58],
+    skyBottom: [52, 74, 118],
+    cloudTint: 'rgba(182, 200, 238, 0.42)',
+    starOpacity: 0.92,
+    auroraOpacity: 0.15,
+    accentColor: '#9ed8ff',
+  },
+  {
+    name: 'Aurora Spire',
+    minAltitude: 480,
+    skyTop: [14, 34, 52],
+    skyBottom: [44, 116, 114],
+    cloudTint: 'rgba(176, 244, 228, 0.45)',
+    starOpacity: 1.0,
+    auroraOpacity: 0.78,
+    accentColor: '#8ef5d4',
+  },
+];
+
+export const DEFAULT_PROFILE = {
+  bestAltitude: 0,
+  bestChain: 0,
+  totalMotes: 0,
+  runsPlayed: 0,
+  unlockedCloaks: ['sage'] as CloakId[],
+  selectedCloak: 'sage' as CloakId,
+  hapticsEnabled: true,
+};
